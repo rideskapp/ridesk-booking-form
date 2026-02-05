@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book your lesson</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input, select, button {
+      width: 100%; padding: 12px; margin: 8px 0; font-size: 16px;
+    }
+    button { background: #000; color: #fff; border: none; }
+  </style>
+</head>
+<body>
+
+<h2>📅 Book your lesson</h2>
+<p>Fill the form and send your request via WhatsApp 💬</p>
+
+<input id="name" placeholder="Name" required>
+<select id="sport">
+  <option>Surf</option>
+  <option>Kitesurf</option>
+  <option>Wingfoil</option>
+</select>
+<select id="level">
+  <option>Beginner</option>
+  <option>Intermediate</option>
+  <option>Advanced</option>
+</select>
+<input id="date" type="date">
+<input id="people" type="number" placeholder="Number of people">
+
+<button onclick="sendWhatsApp()">Send on WhatsApp</button>
+
+<script>
+function sendWhatsApp() {
+  const phone = "346XXXXXXXX"; // NUMERO SCUOLA
+  const msg =
+    "Hi 👋%0A" +
+    "Name: " + name.value + "%0A" +
+    "Sport: " + sport.value + "%0A" +
+    "Level: " + level.value + "%0A" +
+    "Date: " + date.value + "%0A" +
+    "People: " + people.value + "%0A%0A" +
+    "Sent via RIDESK";
+
+  window.location.href = "https://wa.me/" + phone + "?text=" + msg;
+}
+</script>
+
+</body>
+</html>
